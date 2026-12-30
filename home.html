@@ -30,6 +30,55 @@
         <!-- Page-Specific Styles - MOBILE FIRST -->
         <style>
             /* ============================================================================
+               REFERAL BUTTON  (ANNIMATION) - desktop style
+               ============================================================================ */
+            .referal-button {
+                position: fixed;
+                top: 80%;
+                right: 20px;
+                height: 60px;
+                width: 200px;
+                padding: 0 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                overflow: hidden;
+                border: 1px solid white;
+                border-radius: var(--border-radius);
+                background-color: var(--color-primary-dark);
+                font-size: 1.1rem;
+                cursor: pointer;
+                z-index: 1000;
+                animation: gentleBounce 2s ease infinite;
+            }
+
+            .referal-button p {
+                color: var(--color-accent-cyan);
+                margin: 0;
+                line-height: 1.2;
+}
+
+            .referal-button:active{
+                animation-play-state: running;
+            }
+            .referal-button:hover { animation-play-state: paused; }
+            @keyframes gentleBounce {
+                0%, 50%, 100%{
+                    transform: none;
+                }
+                25%{
+                    transform: scale(1.03); 
+                    box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);     
+                }
+                75% {
+                    transform: scale(1.03);   
+                    }
+
+                }
+
+
+            /* ============================================================================
                HOME PAGE - MOBILE FIRST RESPONSIVE DESIGN
                ============================================================================ */
 
@@ -480,7 +529,7 @@
                 outline-offset: 2px;
             }
             /* ============================================================================
-               ALL PHONES (768px and up)
+               ALL PHONES (768px and below)
                ============================================================================ */
                @media(max-width: 768px){
                     .hero-section{
@@ -491,6 +540,18 @@
                         height: 400px;
                         margin: 0 auto;
                         flex-shrink: 0;
+                    }
+                    .referal-button{
+                        top: auto;             
+                        bottom: 16px;
+                        right: 16px;
+                        width: fit-content;    
+                        max-width: 175px;
+                        height: auto;           
+                        min-height: 44px;      
+                        padding: 8px 14px;
+                        font-size: 0.9rem;
+                        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75); 
                     }
                }
         </style>
@@ -672,7 +733,11 @@
                 <div class="quote-mark-close">"</div>
                 <p class="quote-author">– <span data-translate="home-quote-author">Yusuphu Awadhi Lema</span></p>
             </section>
-
+            
+            <!-- Referral Button Animation-->
+            <div class="referal-button">
+                <p>Start Earning Commissions</p> 
+            </div>
         </main>
 
         <!-- ============================================================
